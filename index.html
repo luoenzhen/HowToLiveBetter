@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高性价比人生指南 · 简版</title>
+<meta name="description" content="785 条建议，每条写明花掉什么、换回什么、证据有多硬。先看不花钱、顺手就能做的 123 条。">
+<meta property="og:title" content="高性价比人生指南 · 简版">
+<meta property="og:description" content="785 条建议，每条写明花掉什么、换回什么、证据有多硬。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3261e'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h9' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#fff; --ink:#1b1c1e; --soft:#5d6167; --rule:#dfe1e4; --red:#b3261e; --wash:#f5f6f7;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#17181a; --ink:#e9eaec; --soft:#a2a7ae; --rule:#34373b; --red:#ff8a7d; --wash:#202225}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px}
+a{color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+
+header.wrap{padding-top:56px;padding-bottom:28px}
+h1{font:700 clamp(32px,7vw,52px)/1.2 var(--serif);margin:0 0 16px;text-wrap:balance}
+header p{margin:0;max-width:36em}
+.urgent{margin-top:14px}
+
+.bar{position:sticky;top:0;z-index:2;background:var(--paper);border-top:3px double var(--red);border-bottom:1px solid var(--rule);padding:12px 0}
+.row{display:flex;gap:10px}
+.row+.row{margin-top:10px}
+input[type=search],select{height:44px;border:1px solid var(--rule);border-radius:4px;background:var(--wash);padding:0 12px;min-width:0}
+input[type=search]{flex:1 1 55%}
+select{flex:1 1 45%}
+.kinds{overflow-x:auto;scrollbar-width:none;gap:4px}
+.kinds::-webkit-scrollbar{display:none}
+.kinds button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:4px;background:none;color:var(--soft);cursor:pointer;white-space:nowrap}
+.kinds button:hover{background:var(--wash)}
+.kinds button[aria-pressed=true]{background:var(--red);color:var(--paper)}
+
+.status{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:space-between;padding:16px 0 4px;color:var(--soft);font-size:15px}
+.status p{margin:0}
+.link{border:0;background:none;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+h2{font:700 22px/1.4 var(--serif);margin:36px 0 6px}
+.item{border-top:1px solid var(--rule);scroll-margin-top:130px}
+.item:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 11em;gap:2px 20px;padding:14px 0;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:hover .t,details[open]>summary .t{color:var(--red)}
+.t{font-weight:600;line-height:1.55}
+.c{color:var(--soft);font-size:14px;line-height:1.6}
+.body{padding:0 0 24px}
+.plain{margin:0 0 18px;font-size:18px}
+dl{margin:0;display:grid;grid-template-columns:4.5em 1fr;gap:10px 12px;font-size:16px}
+dt{color:var(--soft)}
+dd{margin:0;overflow-wrap:anywhere}
+.more{margin-top:14px;font-size:15px}
+.more summary{display:inline-block;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.more dl{font-size:15px;margin-top:6px}
+.empty{padding:40px 0}
+footer.wrap{margin-top:56px;border-top:3px double var(--red);padding-top:24px;padding-bottom:56px;color:var(--soft);font-size:15px}
+footer p{margin:0 0 10px}
+@media (max-width:600px){
+  header.wrap{padding-top:36px;padding-bottom:22px}
+  summary{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr;gap:0}
+  dd{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>高性价比人生指南</h1>
+  <p id="intro">每条建议都写明花掉什么、换回什么、证据有多硬。不用全做，挑走一两条就算数。</p>
+  <p class="urgent">眼下有人出事，先打 120 或 110，再看<a href="#s13">紧急情况先做什么</a>。</p>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <input type="search" id="q" placeholder="搜，比如押金" aria-label="搜索建议" autocomplete="off">
+      <select id="sec" aria-label="选择章节"><option value="">全部章节</option></select>
+    </div>
+    <div class="row kinds" id="kinds" role="group" aria-label="换回什么"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="status"><p id="count" role="status">正在读取条目…</p><button class="link" id="scope" type="button" hidden></button></div>
+  <div id="list"></div>
+  <noscript><p>这个页面要开启 JavaScript 才能显示条目。也可以直接看<a href="https://github.com/eternity4719/HowToLiveBetter">原书仓库</a>。</p></noscript>
+</main>
+
+<footer class="wrap">
+  <p>内容可能过时，也可能有错，各地政策执行也不一样。真去办事、看病、打官司，以当地部门、医生和律师的说法为准。</p>
+  <p>正文出自<a href="https://github.com/eternity4719/HowToLiveBetter">《高性价比人生指南》</a>，作者刘宇航，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可使用。本页是非官方简版，条目文字没有改动，只重新排了版面。<span id="ver"></span></p>
+  <p>要更细的筛选、长文和电子书，去<a href="https://eternity4719.github.io/HowToLiveBetter/">原书的在线检索页</a>。</p>
+</footer>
+
+<script>
+const UP = 'https://github.com/eternity4719/HowToLiveBetter/blob/main/';
+const KINDS = { 死亡率: '换寿命', 金钱: '换钱', 时间: '换时间精力', 自由: '换人身自由' };
+const MONEY = { 0: '不花钱', 少: '花点小钱', 多: '花费较多' };
+const TIME = { 少: '顺手就做', 中: '要几小时', 多: '每天占时间' };
+const WILL = { 否: '不靠毅力', 些: '要一点毅力', 是: '要长期坚持' };
+const LEVEL = { 大: '大', 中: '中等', 小: '小' };
+const GRADE = { A: 'A，有具体数字或官方原文可查', B: 'B，有研究或文件支持，但不够确切', C: 'C，经验或公认做法，没有直接研究' };
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const state = { q: '', sec: '', kind: '', all: false };
+const files = new Map();
+let data, byKey;
+
+// 正文里只有四种要处理的写法：<网址>、裸网址、[文字](链接)、**加粗**，另加「第 X 节第 Y 条」站内跳转
+const TOKEN = /<(https?:\/\/[^>\s]+)>|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|(https?:\/\/[^\s<>，。；、）」》]+)|第 ?(\d+) ?节第 ?(\d+) ?条/g;
+function rich(text) {
+  const out = document.createDocumentFragment();
+  let last = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    let node;
+    if (m[4]) node = el('strong', '', m[4]);
+    else if (m[6]) {
+      if (!byKey.has(`${m[6]}-${m[7]}`)) continue;
+      node = el('a', '', m[0]);
+      node.href = `#${m[6]}-${m[7]}`;
+    } else {
+      node = el('a', '', m[2] || m[1] || m[5]);
+      const raw = m[3] || m[1] || m[5];
+      const url = new URL(raw, UP + 'book/');
+      if (!/^https?:$/.test(url.protocol)) continue;
+      node.href = url.href;
+      node.rel = 'noopener';
+    }
+    out.append(text.slice(last, m.index), node);
+    last = m.index + m[0].length;
+  }
+  out.append(text.slice(last));
+  return out;
+}
+
+const load = s => {
+  if (!files.has(s)) {
+    files.set(s, fetch(`data/${s}.json`).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).catch(e => { files.delete(s); throw e; }));
+  }
+  return files.get(s);
+};
+const pair = (dl, k, v) => {
+  if (!v) return;
+  const dd = el('dd');
+  dd.append(typeof v === 'string' ? rich(v) : v);
+  dl.append(el('dt', '', k), dd);
+};
+
+async function fill(item, body) {
+  body.textContent = '';
+  const p = el('p', 'plain');
+  p.append(rich(item.plain));
+  const dl = el('dl');
+  body.append(p, dl);
+  try {
+    const d = (await load(item.s))[item.n];
+    pair(dl, '花掉', d.cost);
+    pair(dl, '换回', `${KINDS[item.kind]}，好处${LEVEL[item.level]}`);
+    pair(dl, '证据', GRADE[item.grade]);
+    pair(dl, '注意', d.note);
+    const more = el('details', 'more'), inner = el('dl');
+    more.append(el('summary', '', '看具体数字和出处'), inner);
+    pair(inner, '收益', d.gain);
+    pair(inner, '来源', d.source);
+    const a = el('a', '', '在原书里看这一条');
+    a.href = `https://eternity4719.github.io/HowToLiveBetter/#e-${item.s}-${item.n}`;
+    pair(inner, '原文', a);
+    body.append(more);
+  } catch {
+    const b = el('button', 'link', '细节没读出来，点这里重试');
+    b.type = 'button';
+    b.addEventListener('click', () => fill(item, body));
+    body.append(b);
+  }
+}
+
+function row(item) {
+  const d = el('details', 'item'), sum = el('summary'), body = el('div', 'body');
+  d.id = `${item.s}-${item.n}`;
+  sum.append(el('span', 't', item.title), el('span', 'c', `${MONEY[item.m]}，${TIME[item.t]}，${WILL[item.w]}`));
+  d.append(sum, body);
+  d.addEventListener('toggle', () => { if (d.open && !body.firstChild) fill(item, body); });
+  return d;
+}
+
+function match() {
+  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return data.items.filter(i =>
+    (state.all || i.ratio === '极高') &&
+    (!state.sec || i.s === Number(state.sec)) &&
+    words.every(w => i.hay.includes(w)));
+}
+
+function render() {
+  const base = match();
+  const shown = base.filter(i => !state.kind || i.kind === state.kind);
+  for (const b of $('kinds').children) {
+    b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind));
+    b.textContent = `${KINDS[b.dataset.kind] || '全部'} ${b.dataset.kind ? base.filter(i => i.kind === b.dataset.kind).length : base.length}`;
+  }
+  $('q').value === state.q || ($('q').value = state.q);
+  $('sec').value = state.sec;
+  $('count').textContent = state.all ? `共 ${shown.length} 条` : `${shown.length} 条最划算的：不花钱，顺手就做，不靠毅力，好处大`;
+  $('scope').hidden = false;
+  $('scope').textContent = state.all ? '回到最划算的' : `看全部 ${data.items.length} 条`;
+
+  const list = document.createDocumentFragment();
+  for (const s of data.sections) {
+    const mine = shown.filter(i => i.s === s.s);
+    if (!mine.length) continue;
+    const box = el('section');
+    box.append(el('h2', '', s.name), ...mine.map(row));
+    list.append(box);
+  }
+  if (!shown.length) list.append(el('p', 'empty', state.kind && base.length
+    ? '这一类里没有符合的条目，点上面的「全部」看其他类。'
+    : '没有找到。换个更短的词试试，比如把「房东不退押金」换成「押金」。'));
+  $('list').replaceChildren(list);
+}
+
+function toTop() {
+  const y = document.querySelector('.bar').offsetTop;
+  if (scrollY > y) scrollTo(0, y);
+}
+function set(change) {
+  Object.assign(state, change);
+  render();
+  toTop();
+}
+
+// #13-4 打开一条，#s13 打开一节
+function route() {
+  const h = location.hash.slice(1);
+  const sec = h.match(/^s(\d+)$/)?.[1];
+  if (sec && data.sections.some(s => s.s === Number(sec))) {
+    Object.assign(state, { q: '', kind: '', sec, all: true });
+    render();
+    scrollTo(0, document.querySelector('.bar').offsetTop);
+  } else if (byKey.has(h)) {
+    if (!$(h)) {
+      Object.assign(state, { q: '', kind: '', sec: h.split('-')[0], all: true });
+      render();
+    }
+    $(h).open = true;
+    $(h).scrollIntoView();
+  }
+}
+
+async function init() {
+  const r = await fetch('data/index.json');
+  if (!r.ok) throw new Error(r.status);
+  data = await r.json();
+  for (const i of data.items) i.hay = (i.title + i.plain).toLowerCase();
+  byKey = new Set(data.items.map(i => `${i.s}-${i.n}`));
+  $('intro').textContent = `${data.items.length} 条建议，` + $('intro').textContent.replace('每条建议都', '每条都');
+  $('ver').textContent = `正文版本 ${data.built.date}。`;
+  for (const s of data.sections) {
+    const o = el('option', '', `${s.s}. ${s.name}`);
+    o.value = s.s;
+    $('sec').append(o);
+  }
+  for (const k of ['', ...Object.keys(KINDS)]) {
+    const b = el('button');
+    b.type = 'button';
+    b.dataset.kind = k;
+    b.addEventListener('click', () => set({ kind: k }));
+    $('kinds').append(b);
+  }
+  // 搜索和选章节都是在找东西，自动从「最划算的」放宽到全部
+  $('q').addEventListener('input', e => set({ q: e.target.value, all: state.all || !!e.target.value.trim() }));
+  $('sec').addEventListener('change', e => set({ sec: e.target.value, all: true }));
+  $('scope').addEventListener('click', () => set(state.all ? { q: '', sec: '', kind: '', all: false } : { all: true }));
+  addEventListener('hashchange', route);
+  // 同一个链接点第二次 hash 不变，不会触发 hashchange
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+  });
+  render();
+  route();
+}
+init().catch(() => { $('count').textContent = '条目没读出来，刷新页面再试一次。'; });
+</script>
+</body>
+</html>
