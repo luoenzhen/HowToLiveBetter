@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#17181a" media="(prefers-color-scheme:dark)">
 <title>高性价比人生指南 · 简版</title>
 <meta name="description" content="785 条建议，每条写明花掉什么、换回什么、证据有多硬。先看不花钱、顺手就能做的 123 条。">
 <meta property="og:title" content="高性价比人生指南 · 简版">
@@ -24,6 +26,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 system-ui,
 a{color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 button,input,select{font:inherit;color:inherit}
+button,summary,a{touch-action:manipulation}
+summary,.kinds button{-webkit-tap-highlight-color:transparent}
 
 header.wrap{padding-top:56px;padding-bottom:28px}
 h1{font:700 clamp(32px,7vw,52px)/1.2 var(--serif);margin:0 0 16px;text-wrap:balance}
@@ -39,19 +43,26 @@ select{flex:1 1 45%}
 .kinds{overflow-x:auto;scrollbar-width:none;gap:4px}
 .kinds::-webkit-scrollbar{display:none}
 .kinds button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:4px;background:none;color:var(--soft);cursor:pointer;white-space:nowrap}
-.kinds button:hover{background:var(--wash)}
+.kinds button:active{background:var(--wash)}
 .kinds button[aria-pressed=true]{background:var(--red);color:var(--paper)}
 
 .status{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:space-between;padding:16px 0 4px;color:var(--soft);font-size:15px}
 .status p{margin:0}
-.link{border:0;background:none;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link{border:0;background:none;min-height:44px;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 h2{font:700 22px/1.4 var(--serif);margin:36px 0 6px}
 .item{border-top:1px solid var(--rule);scroll-margin-top:130px}
 .item:last-child{border-bottom:1px solid var(--rule)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 11em;gap:2px 20px;padding:14px 0;align-items:baseline}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 11em 12px;gap:2px 20px;padding:14px 2px 14px 0;align-items:baseline}
+.item>summary::after{content:"";grid-column:-2;grid-row:1;width:8px;height:8px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+.item[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.t:nth-last-child(1){grid-column:1/3}
 summary::-webkit-details-marker{display:none}
-summary:hover .t,details[open]>summary .t{color:var(--red)}
+details[open]>summary .t{color:var(--red)}
+@media (hover:hover){
+  summary:hover .t{color:var(--red)}
+  .kinds button:not([aria-pressed=true]):hover{background:var(--wash)}
+}
 .t{font-weight:600;line-height:1.55}
 .c{color:var(--soft);font-size:14px;line-height:1.6}
 .body{padding:0 0 24px}
@@ -62,14 +73,32 @@ dd{margin:0;overflow-wrap:anywhere}
 .more{margin-top:14px;font-size:15px}
 .more summary{display:inline-block;padding:6px 0;color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .more dl{font-size:15px;margin-top:6px}
+.close{display:block;min-height:44px;margin-top:8px}
 .empty{padding:40px 0}
 footer.wrap{margin-top:56px;border-top:3px double var(--red);padding-top:24px;padding-bottom:56px;color:var(--soft);font-size:15px}
 footer p{margin:0 0 10px}
 @media (max-width:600px){
   header.wrap{padding-top:36px;padding-bottom:22px}
-  summary{grid-template-columns:1fr}
+  .item>summary{grid-template-columns:1fr 12px;gap:2px 16px}
+  .t,.t:nth-last-child(1){grid-column:1}
+  .c{grid-column:1}
+  .plain{font-size:17px}
   dl{grid-template-columns:1fr;gap:0}
+  dt{font-size:14px}
   dd{margin-bottom:12px}
+  .more>summary{min-height:44px;padding:9px 0}
+  .kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .kinds button{padding:4px 0;line-height:1.35;min-height:48px}
+  .kinds .x{display:none}
+  .kinds .num{display:block;font-size:13px}
+}
+/* 屏幕小的时候，往下翻只留搜索那一行，分类那一行滑出去 */
+@media (max-width:600px),(max-height:500px){
+  .bar{top:-59px;padding:8px 0}
+  .bar .wrap{display:flex;flex-direction:column-reverse;gap:8px}
+  .row+.row{margin-top:0}
+  .kinds{height:48px;align-items:center}
+  .item{scroll-margin-top:68px}
 }
 </style>
 </head>
@@ -83,7 +112,7 @@ footer p{margin:0 0 10px}
 <div class="bar">
   <div class="wrap">
     <div class="row">
-      <input type="search" id="q" placeholder="搜，比如押金" aria-label="搜索建议" autocomplete="off">
+      <input type="search" id="q" placeholder="搜，比如押金" aria-label="搜索建议" autocomplete="off" enterkeyhint="search">
       <select id="sec" aria-label="选择章节"><option value="">全部章节</option></select>
     </div>
     <div class="row kinds" id="kinds" role="group" aria-label="换回什么"></div>
@@ -104,6 +133,8 @@ footer p{margin:0 0 10px}
 
 <script>
 const UP = 'https://github.com/eternity4719/HowToLiveBetter/blob/main/';
+// 窄屏上只显示「寿命、钱、时间、自由」，「换」「精力」「人身」包在 .x 里藏起来
+const SHORT = { '': [['全部']], 死亡率: [['换', 'x'], ['寿命']], 金钱: [['换', 'x'], ['钱']], 时间: [['换', 'x'], ['时间'], ['精力', 'x']], 自由: [['换人身', 'x'], ['自由']] };
 const KINDS = { 死亡率: '换寿命', 金钱: '换钱', 时间: '换时间精力', 自由: '换人身自由' };
 const MONEY = { 0: '不花钱', 少: '花点小钱', 多: '花费较多' };
 const TIME = { 少: '顺手就做', 中: '要几小时', 多: '每天占时间' };
@@ -184,7 +215,15 @@ async function fill(item, body) {
     const a = el('a', '', '在原书里看这一条');
     a.href = `https://eternity4719.github.io/HowToLiveBetter/#e-${item.s}-${item.n}`;
     pair(inner, '原文', a);
-    body.append(more);
+    const close = el('button', 'link close', '收起');
+    close.type = 'button';
+    close.addEventListener('click', () => {
+      const box = body.parentNode;
+      box.open = false;
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView();
+      box.firstChild.focus({ preventScroll: true });
+    });
+    body.append(more, close);
   } catch {
     const b = el('button', 'link', '细节没读出来，点这里重试');
     b.type = 'button';
@@ -196,7 +235,9 @@ async function fill(item, body) {
 function row(item) {
   const d = el('details', 'item'), sum = el('summary'), body = el('div', 'body');
   d.id = `${item.s}-${item.n}`;
-  sum.append(el('span', 't', item.title), el('span', 'c', `${MONEY[item.m]}，${TIME[item.t]}，${WILL[item.w]}`));
+  sum.append(el('span', 't', item.title));
+  // 「最划算的」里每条都是不花钱、顺手、不靠毅力，开头说一次就够，不必每条重复
+  if (state.all) sum.append(el('span', 'c', `${MONEY[item.m]}，${TIME[item.t]}，${WILL[item.w]}`));
   d.append(sum, body);
   d.addEventListener('toggle', () => { if (d.open && !body.firstChild) fill(item, body); });
   return d;
@@ -215,7 +256,8 @@ function render() {
   const shown = base.filter(i => !state.kind || i.kind === state.kind);
   for (const b of $('kinds').children) {
     b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind));
-    b.textContent = `${KINDS[b.dataset.kind] || '全部'} ${b.dataset.kind ? base.filter(i => i.kind === b.dataset.kind).length : base.length}`;
+    const n = b.dataset.kind ? base.filter(i => i.kind === b.dataset.kind).length : base.length;
+    b.replaceChildren(...SHORT[b.dataset.kind].map(([text, cls]) => el('span', cls, text)), ' ', el('span', 'num', n));
   }
   $('q').value === state.q || ($('q').value = state.q);
   $('sec').value = state.sec;
@@ -237,8 +279,10 @@ function render() {
   $('list').replaceChildren(list);
 }
 
+const barTop = () => { const h = document.querySelector('header'); return h.offsetTop + h.offsetHeight; };
 function toTop() {
-  const y = document.querySelector('.bar').offsetTop;
+  // 筛选栏粘住以后 offsetTop 会跟着滚动变，所以量页头的下沿
+  const y = barTop();
   if (scrollY > y) scrollTo(0, y);
 }
 function set(change) {
@@ -254,7 +298,7 @@ function route() {
   if (sec && data.sections.some(s => s.s === Number(sec))) {
     Object.assign(state, { q: '', kind: '', sec, all: true });
     render();
-    scrollTo(0, document.querySelector('.bar').offsetTop);
+    scrollTo(0, barTop());
   } else if (byKey.has(h)) {
     if (!$(h)) {
       Object.assign(state, { q: '', kind: '', sec: h.split('-')[0], all: true });
@@ -287,6 +331,7 @@ async function init() {
   }
   // 搜索和选章节都是在找东西，自动从「最划算的」放宽到全部
   $('q').addEventListener('input', e => set({ q: e.target.value, all: state.all || !!e.target.value.trim() }));
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.target.blur(); }); // 收起手机键盘
   $('sec').addEventListener('change', e => set({ sec: e.target.value, all: true }));
   $('scope').addEventListener('click', () => set(state.all ? { q: '', sec: '', kind: '', all: false } : { all: true }));
   addEventListener('hashchange', route);
