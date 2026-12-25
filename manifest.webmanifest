@@ -1,0 +1,21 @@
+{
+  "id": "/HowToLiveBetter/",
+  "name": "高性价比人生指南 · 简版",
+  "short_name": "人生指南",
+  "description": "785 条建议，每条写明花掉什么、换回什么、证据有多硬。装好以后没网也能看。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["books", "lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "紧急情况先做什么", "short_name": "紧急情况", "url": "./#s13", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -5,7 +5,10 @@
 - `index.html`：页面，不依赖任何库。
 - `data/`：由 `build.mjs` 从正文生成，不要手改。
 
-正文更新以后，重新生成数据再提交：
+- `manifest.webmanifest`、`icons/`：装到桌面时用的名字和图标。
+- `sw.template.js`：离线缓存。`sw.js` 由 `build.mjs` 从它生成，不要手改。
+
+正文、页面、图标，随便改了哪一样，都要重新生成再提交。不跑这一步，装过的人看不到新版：
 
 ```bash
 git worktree add ../main-src main   # 或任何一份 main 分支的检出目录

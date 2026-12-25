@@ -1,6 +1,8 @@
 // 从 main 分支的 book/ 生成本站数据：data/index.json（标题、说人话、标签）和 data/<节号>.json（各栏全文）。
+// 最后生成 sw.js，里面的版本号由全站文件内容算出，所以只改了页面也要跑一遍。
 // 用法：node build.mjs <main 分支的检出目录>
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -42,5 +44,17 @@ for (const file of readBook().bookFiles) {
 const git = (...a) => execFileSync('git', ['-C', src, ...a]).toString().trim();
 const built = { commit: git('rev-parse', 'HEAD'), date: git('log', '-1', '--format=%cs') };
 writeFileSync(resolve(out, 'index.json'), JSON.stringify({ built, sections, items }));
+
+const site = resolve(out, '..');
+const files = ['index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'data/index.json', ...sections.map(s => `data/${s.s}.json`)];
+const template = readFileSync(resolve(site, 'sw.template.js'), 'utf8');
+const hash = createHash('sha256').update(template);
+for (const f of files) hash.update(f).update(readFileSync(resolve(site, f)));
+const version = hash.digest('hex').slice(0, 12);
+writeFileSync(resolve(site, 'sw.js'), template
+  .replace('__VERSION__', () => version)
+  .replace('__FILES__', () => JSON.stringify(['./', ...files])));
+
 const top = items.filter(i => i.ratio === '极高').length;
 console.log(`${sections.length} 节，${items.length} 条，性价比极高 ${top} 条，正文版本 ${built.date}`);

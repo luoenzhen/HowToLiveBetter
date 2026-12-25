@@ -9,7 +9,10 @@
 <meta name="description" content="785 条建议，每条写明花掉什么、换回什么、证据有多硬。先看不花钱、顺手就能做的 123 条。">
 <meta property="og:title" content="高性价比人生指南 · 简版">
 <meta property="og:description" content="785 条建议，每条写明花掉什么、换回什么、证据有多硬。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3261e'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h9' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="人生指南">
 <style>
 :root{
   color-scheme:light dark;
@@ -32,7 +35,12 @@ summary,.kinds button{-webkit-tap-highlight-color:transparent}
 header.wrap{padding-top:56px;padding-bottom:28px}
 h1{font:700 clamp(32px,7vw,52px)/1.2 var(--serif);margin:0 0 16px;text-wrap:balance}
 header p{margin:0;max-width:36em}
-.urgent{margin-top:14px}
+header .urgent{margin-top:14px}
+.solid{min-height:44px;margin-top:18px;padding:0 18px;border:0;border-radius:4px;background:var(--red);color:var(--paper);cursor:pointer}
+.update{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper)}
+.update p{margin:0}
+.update button{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer}
+[hidden]{display:none!important}
 
 .bar{position:sticky;top:0;z-index:2;background:var(--paper);border-top:3px double var(--red);border-bottom:1px solid var(--rule);padding:12px 0}
 .row{display:flex;gap:10px}
@@ -107,6 +115,8 @@ footer p{margin:0 0 10px}
   <h1>高性价比人生指南</h1>
   <p id="intro">每条建议都写明花掉什么、换回什么、证据有多硬。不用全做，挑走一两条就算数。</p>
   <p class="urgent">眼下有人出事，先打 120 或 110，再看<a href="#s13">紧急情况先做什么</a>。</p>
+  <button class="solid" id="install" type="button" hidden>装到桌面，没网也能看</button>
+  <p class="urgent" id="ios" hidden>想没网也能看：在 Safari 里点「分享」，再点「添加到主屏幕」。</p>
 </header>
 
 <div class="bar">
@@ -124,6 +134,8 @@ footer p{margin:0 0 10px}
   <div id="list"></div>
   <noscript><p>这个页面要开启 JavaScript 才能显示条目。也可以直接看<a href="https://github.com/eternity4719/HowToLiveBetter">原书仓库</a>。</p></noscript>
 </main>
+
+<div class="update" id="update" role="status" hidden><p>有新版本</p><button type="button">更新</button></div>
 
 <footer class="wrap">
   <p>内容可能过时，也可能有错，各地政策执行也不一样。真去办事、看病、打官司，以当地部门、医生和律师的说法为准。</p>
@@ -343,6 +355,36 @@ async function init() {
   render();
   route();
 }
+// 装成 App：安卓和电脑浏览器会给出安装时机，iPhone 不给，只能写明怎么点
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+$('ios').hidden = standalone || !isIOS;
+let installer;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installer = e;
+  $('install').hidden = false;
+});
+$('install').addEventListener('click', () => {
+  $('install').hidden = true; // 一个安装时机只能用一次
+  installer.prompt();
+});
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+
+async function offline() {
+  const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+  const offer = () => { if (reg.waiting && navigator.serviceWorker.controller) $('update').hidden = false; };
+  offer();
+  reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', offer));
+  $('update').querySelector('button').addEventListener('click', () => {
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+    if (reg.waiting) reg.waiting.postMessage('update'); else location.reload();
+  });
+  // 装成 App 以后常常几天不关，切回来时顺手查一次新版
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+}
+if ('serviceWorker' in navigator) addEventListener('load', () => offline().catch(() => {}));
+
 init().catch(() => { $('count').textContent = '条目没读出来，刷新页面再试一次。'; });
 </script>
 </body>
